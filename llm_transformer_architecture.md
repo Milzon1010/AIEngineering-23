@@ -88,3 +88,9 @@ After the final decoder layer, the output is passed through a linear layer and a
 ## 4. Conclusion
 
 The Transformer architecture is a powerful and complex model, but it can be broken down into a series of simple steps. By understanding the role of each component, from embeddings to attention, you can gain a deeper appreciation for how modern LLMs work.
+
+
+## My notes (Week-4)
+- Flow: tokens → embeddings (+positional) → [Multi-Head Attention + FFN + residual + LayerNorm] × N → logits.
+- Keys to remember: causal mask for decoding; padding mask to ignore PAD; softmax over scaled dot products; FFN usually 4× hidden size.
+- Practical: tune max_len, vocab_size, d_model; watch GPU RAM due to O(n^2) attention.

@@ -35,3 +35,24 @@ The model calculates a score between the Query of the current word and the Key o
 ### 7. What does "multi-head" attention mean?
 
 **Answer:** "Multi-head" attention means that the self-attention process is done multiple times in parallel, each with a different set of Query, Key, and Value projections. This allows the model to focus on different aspects of the sentence at the same time, such as long-term dependencies, syntactic relationships, and semantic relationships.
+
+
+---
+
+## Week-4 — My Additional Notes
+
+**Q:** What problem do word embeddings solve?  
+**A:** They turn discrete tokens into dense vectors so semantic similarity is captured geometrically; models operate on vectors, not raw IDs.
+
+**Q:** Why do we need positional encoding on top of embeddings?  
+**A:** Self-attention is permutation-invariant; positional info injects order so the model can distinguish "dog bites man" vs "man bites dog".
+
+**Q:** Self-attention in one paragraph (Q,K,V)?  
+**A:** Queries score all Keys → weights via softmax → weighted sum of Values. Each token attends to others to gather context; multi-head lets it learn different relations in parallel.
+
+**Q:** What’s a causal mask?  
+**A:** A mask that blocks attention to future positions, enforcing left-to-right generation in decoders.
+
+**Q:** Two practical knobs you can tune today?  
+**A:** Vocabulary size (max_tokens) and max sequence length; both affect memory, speed, and performance.
+

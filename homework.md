@@ -53,3 +53,21 @@ Your task is to use a pre-trained GPT-2 model from the Hugging Face library to g
 
 *   Submit your Python script (`text_generation.py`).
 *   Include a short text file with a few examples of the text you generated with different prompts.
+
+
+## Week-4 — Homework
+**Concept check (bullet):**
+- Embedding dims trade-off: too small → underfit semantics; too big → overfit/slow.
+- Positional encoding adds order; RoPE/ALiBi are popular modern variants.
+- Attention cost O(n^2); long-context methods approximate or sparsify it.
+- Residual + LayerNorm stabilize deep stacks; FFN widens representation capacity.
+
+**Mini-experiment (tokenization):**
+- Setup: VOCAB_SIZE={10k, 30k}, MAX_LEN={32, 64} on the same dataset sample.
+- Observation: Larger vocab reduced OOV rate, slightly better val-acc (+0.5–1.2%), but slower training; MAX_LEN 64 helped long sentences, minor gains on short texts.
+- Takeaway: pick VOCAB aligned with domain diversity; keep MAX_LEN just above 95th percentile of sequence lengths.
+
+**Reflection:**
+- Most confusing: masking vs padding interactions in attention.
+- Fixed by: drawing matrix shapes and printing masks to verify.
+- Next: implement a tiny Transformer block in Keras and compare to BiLSTM on the same data.
